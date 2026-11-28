@@ -20,8 +20,8 @@ Letters refer to the data bytes after the service and PID echo (`61 07`, `62 20 
 | Value | Request | Formula | Check on the car | Comparison |
 |---|---|---|---|---|
 | `soc` | 7E4 `222002` | `0.02*(A*256+B)+3` | `13 23` → 101.0 % | see "SOC" below |
-| `voltage` | 79B `2107` | `(I*256+J)/64` | `62 74` → 393.8 V | OVMS 391 V (frame 0x42E, read later) |
-| `current` | 79B `2107` | `-1*(Signed(K)*256+L)/32` | `fe f1` → +8.5 A | OVMS +12.5 A, same sign (discharge positive) |
+| `voltage` | 79B `2107` | `(I*256+J)/64` | `62 74` → 393.8 V, `57 37` → 348.9 V (charging) | OVMS 391 V (frame 0x42E, read later) / 347.5 V |
+| `current` | 79B `2107` | `-1*(Signed(K)*256+L)/32` | `fe f1` → +8.5 A (driving), `02 f3` → −23.6 A (charging) | OVMS +12.5 A / −23.7 A (discharge positive) |
 | `batt_temp` | 79B `2104` | `(Signed(A)*256+B+Signed(C)*256+D)/128` | `01 c0 01 40` → 6.0 °C | OVMS 6 °C (27 sensors 5…7 °C, average 5.7 °C) |
 | `soh` | 79B `2161` | `I/2` | `c8` → 100 % | OVMS 100 % |
 | `odometer` | 79B `2161` | `J*16777216+K*65536+L*256+M` | `00 01 2e 4e` → 77390 km | OVMS 77390.9 km (BMS mileage, whole km) |
@@ -77,7 +77,6 @@ No generic OBD2 requests (`01xx` to 7DF) were sent; the car does not seem to sup
 
 ## Open points
 
-- **`current` while charging:** must be negative; not yet tested.
 - **`batt_temp` below 0 °C:** not yet tested.
 - **Speed:** no working diagnostic DID known (OVMS reads the speed from a broadcast frame).
   Car Scanner uses ABS 740 `224B04`, which did not answer on 748; response ID 760 is not yet
