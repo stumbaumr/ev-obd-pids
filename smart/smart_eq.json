@@ -26,7 +26,7 @@
     ]
   },
   "soc": {
-    "equation": "0.02*(A*256+B)",
+    "equation": "0.02*(A*256+B)+3",
     "minValue": "-5",
     "maxValue": "105",
     "type": "Number",
@@ -65,7 +65,7 @@
     "command": "2161",
     "ecu": "79B"
   },
-  "capacity": {
+  "soe": {
     "equation": "(A*256+B)*0.005",
     "minValue": "0",
     "maxValue": "20",
