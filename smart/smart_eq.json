@@ -20,6 +20,7 @@
       "ATCRA7EC",
       "222002",
       "22320C",
+      "223438",
       "ATSH743",
       "ATCRA763",
       "22200C"
@@ -80,6 +81,14 @@
     "type": "Number",
     "command": "22200C",
     "ecu": "743"
+  },
+  "is_charging": {
+    "equation": "A==51",
+    "minValue": "0",
+    "maxValue": "1",
+    "type": "Boolean",
+    "command": "223438",
+    "ecu": "7E4"
   },
   "odometer": {
     "equation": "J*16777216+K*65536+L*256+M",
